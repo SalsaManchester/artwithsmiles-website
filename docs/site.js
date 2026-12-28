@@ -64,7 +64,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Footer year
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-// Forms: send in the background through FormSubmit and show the result on the page
+// Forms: send in the background through Web3Forms and show the result on the page
 document.querySelectorAll('.site-form').forEach((form) => {
   const wanted = new URLSearchParams(location.search).get('event');
   const option = [...form.querySelectorAll('option[data-event]')].find((o) => o.dataset.event === wanted);
@@ -78,13 +78,14 @@ document.querySelectorAll('.site-form').forEach((form) => {
     status.classList.remove('is-error');
     status.textContent = 'Sending…';
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const res = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
+        signal: AbortSignal.timeout(20000),
       });
       const data = await res.json();
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+      if (!res.ok || !data.success) throw new Error(data.message);
       form.reset();
       status.textContent = 'Thank you! Your message has been sent.';
     } catch {
