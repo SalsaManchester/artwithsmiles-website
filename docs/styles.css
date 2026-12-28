@@ -2,3 +2,11 @@
 
 /* Scroll reveal (see site.js) */
 @media (prefers-reduced-motion: no-preference){.js [data-reveal]{opacity:0}}
+
+/* Forms */
+.form-trap{position:absolute;left:-9999px}
+.site-form :is(input,select,textarea){font:inherit;min-height:2.75rem}
+.site-form :is(input,select,textarea,button):focus-visible{outline:2px solid #12b3d6;outline-offset:2px}
+.site-form button:disabled{opacity:.6;cursor:wait}
+.form-status:empty{display:none}
+.form-status.is-error{color:#b91c1c}
